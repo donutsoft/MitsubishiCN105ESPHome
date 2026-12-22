@@ -253,7 +253,6 @@ void CN105Climate::setAirflowControlSetting(const char* setting) {
 void CN105Climate::set_remote_temperature(float setting) {
     if (!this->profile_->accepts_remote_temperature(setting)) return;
     // Each accepted sample refreshes the watchdog, even if its value is unchanged (#474).
-    setting = cn105::HeatPumpProtocol::normalize_remote_temperature(setting, this->fahrenheitSupport_);
     this->remoteTemperature_ = setting;
     this->shouldSendExternalTemperature_ = true;
     ESP_LOGD(LOG_REMOTE_TEMP, "setting remote temperature to %.1f", this->remoteTemperature_);
